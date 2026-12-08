@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: ai-literacy-hoops
+    buildCommand: mkdir -p dist && cp index.html game.js questions.js dist/
+    staticPublishPath: ./dist

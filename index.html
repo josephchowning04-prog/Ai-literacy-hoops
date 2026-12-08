@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Literacy Hoops</title>
+<style>
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b1722; color: #f5f3ed; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px; }
+main { max-width: 850px; margin: auto; }
+header { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1; letter-spacing: -.06em; }
+.course { margin: 0 0 8px; color: #a6d9d4; font-weight: 750; font-size: .8rem; letter-spacing: .1em; }
+.court-view { position: relative; }
+.stats {
+  position: absolute;
+  top: clamp(6px, 1.5vw, 14px);
+  right: clamp(6px, 1.5vw, 14px);
+  display: flex;
+  margin: 0;
+  padding: 4px;
+  border: 2px solid #75818a;
+  border-radius: 5px;
+  background: #202529;
+  box-shadow: 0 3px 0 #0a1217, 0 5px 10px #0008;
+  pointer-events: none;
+}
+.stats div {
+  min-width: clamp(42px, 9vw, 68px);
+  padding: 2px 4px;
+  border: 1px solid #393d40;
+  background: #100e0c;
+  text-align: center;
+}
+dt { font-size: clamp(.52rem, 1.4vw, .68rem); color: #eee9db; text-transform: uppercase; letter-spacing: .09em; font-weight: 800; }
+dd {
+  margin: 0;
+  color: #ffc46b;
+  font: 800 clamp(1.05rem, 3.5vw, 1.9rem)/1.05 "Courier New", monospace;
+  background: repeating-linear-gradient(0deg, #fff0 0 3px, #ffce8515 3px 4px);
+  text-shadow: 0 0 7px #ff940d9c;
+}
+canvas { display: block; width: 100%; height: auto; border-radius: 14px; background: #193240; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+button { background: #192d3d; color: inherit; border: 1px solid #587386; border-radius: 9px; padding: 10px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #ffcd83; }
+button:focus-visible { outline: 3px solid #96e6df; outline-offset: 3px; }
+button[aria-pressed=true] { border-color: #ffcd83; color: #ffdcaa; background: #453120; }
+.primary { background: #ffbf69; color: #221b17; border-color: #ffbf69; }
+button:disabled { cursor: default; opacity: .6; }
+#shoot { margin-left: auto; }
+#status { margin: 12px 0 4px; font-weight: 750; }
+.instructions { color: #bad0df; margin: 0; line-height: 1.5; }
+dialog { width: min(540px, calc(100% - 32px)); max-height: calc(100% - 32px); background: #142634; color: inherit; border: 1px solid #587386; border-radius: 14px; padding: clamp(18px, 5vw, 30px); }
+dialog::backdrop { background: #050e17db; }
+dialog h2 { margin: 0 0 12px; }
+#answers { display: grid; gap: 8px; margin: 16px 0; }
+#answers button { text-align: left; }
+#answers button.correct { opacity: 1; border-color: #96e6df; background: #203e3a; }
+#answers button.incorrect { opacity: 1; border-color: #ff9f91; background: #462c2c; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="course">CS-215-50 · AI LITERACY</p><h1>AI Literacy Hoops</h1></div>
+  </header>
+  <div class="court-view">
+    <canvas id="court" width="800" height="460" role="img" aria-label="Basketball half court viewed from behind the shooter, with a curved aiming arrow that sweeps across the hoop"></canvas>
+    <dl class="stats"><div><dt>Score</dt><dd id="score">?</dd></div><div><dt>Balls</dt><dd id="balls">?</dd></div></dl>
+  </div>
+  <div class="controls" role="group" aria-label="Shot controls">
+    <button id="two" aria-pressed="true">Foul line · 2 pts</button>
+    <button id="three" aria-pressed="false">Three-point line · 3 pts</button>
+    <button class="primary" id="start">Start game</button>
+    <button class="primary" id="shoot">Shoot <small>· Space</small></button>
+  </div>
+  <p id="status" role="status">Warm up with unlimited shots. Select Start game when you?re ready.</p>
+  <p class="instructions">Press Space or tap Shoot when the arrow lines up with the hoop. A quiz appears every 2–4 shots while you have balls to play. Correct answers earn 1–2 balls.</p>
+</main>
+<dialog id="quiz" aria-labelledby="question">
+  <p class="course" id="topic"></p>
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+  <p id="feedback" role="status" tabindex="-1" hidden></p>
+  <button class="primary" id="continue" hidden>Back to court</button>
+</dialog>
+<dialog id="results" aria-labelledby="results-title">
+  <p class="course">FINAL SCORE</p>
+  <h2 id="results-title">Game over</h2>
+  <p id="summary"></p>
+  <button class="primary" id="restart">Play again</button>
+</dialog>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
